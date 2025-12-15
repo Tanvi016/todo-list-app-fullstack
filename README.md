@@ -1,112 +1,62 @@
-```md
 # 📝 Notebook To-Do List App
 
-A clean, aesthetic, full-stack **To-Do List application** inspired by a notebook UI.  
-Built to understand real-world **frontend–backend flow**, state management, database integration, and deployment-ready project structure.
+A notebook-inspired full-stack To-Do application built to demonstrate real-world frontend–backend integration, clean React state management, REST APIs, and PostgreSQL persistence.
 
----
+## 🚀 Overview
+This project focuses on building a realistic CRUD application with a polished UI and a clear data flow between frontend, backend, and database. It emphasizes correct architectural decisions such as derived state, separation of concerns, and secure configuration handling.
 
 ## ✨ Features
+- Notebook-style UI with ruled paper effect
+- Add, edit, delete tasks
+- Mark tasks as completed or pending
+- Confetti and sound feedback on task completion
+- Live task statistics (completed vs pending)
+- Fixed statistics bar at the bottom
+- Persistent storage using PostgreSQL
 
-- 📒 Notebook-style UI with ruled paper effect  
-- ➕ Add new tasks  
-- ✏️ Edit existing tasks inline  
-- 🗑️ Delete tasks  
-- ✅ Mark tasks as completed / uncompleted  
-- 🎉 Confetti + 🔊 sound on task completion  
-- 📊 Live task statistics:
-  - Completed count
-  - Pending count
-- 📌 Fixed stats bar at the bottom of the notebook  
-- 💾 Persistent storage using PostgreSQL  
----
 ## 🛠️ Tech Stack
-
-### Frontend
-- React (Vite)
-- CSS (custom notebook UI)
-- Fetch API
-
-### Backend
-- Node.js
-- Express.js
-- PostgreSQL
-- pg (node-postgres)
-- dotenv
----
+Frontend: React (Vite), CSS, Fetch API  
+Backend: Node.js, Express.js  
+Database: PostgreSQL (pg)  
+Tools: dotenv, GitHub Pages
 
 ## 📂 Project Structure
-```
-todo-notebook-app/
-├── frontend/
-│ ├── src/
-│ │ ├── components/
-│ │ ├── services/
-│ │ ├── TodoApp.jsx
-│ │ └── index.css
-│ └── package.json
-├── backend/
-│ ├── routes/
-│ ├── db.js
-│ ├── server.js
-│ ├── .env.example
-│ └── package.json
-└── README.md
-````
----
+- frontend  
+  - src  
+    - components  
+    - services  
+    - TodoApp.jsx  
+    - index.css  
+  - package.json  
+  - vite.config.js  
+
+- backend  
+  - routes  
+    - tasks.js  
+  - db.js  
+  - server.js  
+  - .env.example  
+  - package.json  
 
 ## ⚙️ Local Setup
+Backend:
+- npm install
+- create a .env file using .env.example
+- node server.js
 
-### 1️⃣ Clone the repository
-
-```bash
-git clone https://github.com/yourusername/todo-notebook-app.git
-cd todo-notebook-app
-````
----
-
-### 2️⃣ Backend Setup
-
-```bash
-cd backend
-npm install
-```
-
-Create a `.env` file (do NOT commit this):
-
-```env
-DATABASE_URL=postgresql://username:password@localhost:5432/todo_app
-```
-Start the backend:
-
-```bash
-node server.js
-```
-### 3️⃣ Database Setup (PostgreSQL)
-
-```sql
+Database:
 CREATE TABLE tasks (
   id SERIAL PRIMARY KEY,
   title TEXT NOT NULL,
-  completed BOOLEAN DEFAULT false,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  completed BOOLEAN DEFAULT false
 );
-```
----
 
-### 4️⃣ Frontend Setup
+Frontend:
+- npm install
+- npm run dev
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
----
+## 🔒 Security
+Environment variables are managed using .env files, excluded from version control, with .env.example provided for reference. No secrets are committed.
+
 ## 👩‍💻 Author
-Built by **Tanvi**
----
-
-⭐ If you found this project helpful or inspiring, feel free to star the repository!
-
-```
-```
+Tanvi  
